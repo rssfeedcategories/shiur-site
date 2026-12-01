@@ -208,6 +208,9 @@ input[type=range]{flex:1;accent-color:#fff;height:22px;min-width:0}
 #liveVid.listen video{display:none}
 .lvmsg{color:#fff;text-align:center;padding:30px 12px;line-height:1.5}
 .lvmsg .apps{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.lvmsg #lvLast{margin-top:12px}
+.lvmsg #lvLastBtn{background:var(--gold,#FDC25C)!important}
+.lvmsg #lvLastBtn small{font-weight:600;opacity:.8}
 .lvmsg .apps a,.lvmsg button{background:#fff;color:var(--navy);border-radius:10px;padding:8px 14px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .lvlisten{display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;padding:20px 12px;text-align:center}
 .lvlisten svg{width:56px;height:56px;color:var(--gold)}
@@ -892,6 +895,30 @@ $("#menuBtn").onclick = ()=>layer(`<div class="scrim" data-close></div><nav clas
    buttons from live.json opening the page under the video. The stream comes
    over https from the shul's server (a secure website can't play plain http). */
 const LIVE_URL = {video:"https://admin.birkasshiur.com/hls/mystream.m3u8", audio:"https://admin.birkasshiur.com/hls/mystream-audio.m3u8"};
+/* "Watch the last shiur" (Dec 2026, like the app): when nothing is live, the server
+   keeps the last shiur until the next one ends. */
+const HLS_BASE = "https://admin.birkasshiur.com/hls/";
+const LAST_URL = {video:HLS_BASE+"last/mystream.m3u8", audio:HLS_BASE+"last/mystream-audio.m3u8"};
+const lvUrls = () => LV && LV.last ? LAST_URL : LIVE_URL;
+async function lastAvail(){
+  try {
+    const t = new Date((await fetch(HLS_BASE+"last/ended.txt", {cache:"no-store"}).then(r => r.ok ? r.text() : "")).trim());
+    if (isNaN(t)) return null;
+    const ok = await fetch(LAST_URL.video, {cache:"no-store"}).then(r => r.ok && r.text()).then(b => !!b && b.includes("#EXTM3U"));
+    if (!ok) return null;
+    const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    const part = t.getHours() < 12 ? "morning" : t.getHours() < 17 ? "afternoon" : "evening";
+    const d0 = new Date(); d0.setHours(0,0,0,0); const d = new Date(t); d.setHours(0,0,0,0);
+    const diff = Math.round((d0 - d) / 864e5);
+    return diff === 0 ? `This ${part}` : diff === 1 ? `Yesterday ${part}` : `${days[t.getDay()]} ${part}`;
+  } catch(x){ return null; }
+}
+function openLast(){
+  if (!LV) return;
+  LV.last = true;
+  const t = $("#liveSheet .hd b"); if (t) t.textContent = "Last shiur";
+  liveStart(LV.mode);
+}
 let LV = null, hlsLib = null;
 function loadHls(){
   return hlsLib ||= new Promise((ok, bad) => {
@@ -911,8 +938,14 @@ function liveUnavailable(){
   $("#liveVid").className = ""; if ($("#lvSeek")) $("#lvSeek").hidden = true;
   $("#liveVid").innerHTML = `<div class="lvmsg"><b>The live stream isn't on right now.</b><br>It shows here when the Rav is giving a shiur.<br>
     <button id="lvRetry">${icon("live")}Try again</button>
+    <div id="lvLast"></div>
     <div class="apps"><a href="${STORE.ios}" target="_blank" rel="noopener">${icon("apple")}iPhone app</a><a href="${STORE.android}" target="_blank" rel="noopener">${icon("gplay")}Android app</a></div></div>`;
-  $("#lvRetry").onclick = () => liveStart(LV.mode);
+  $("#lvRetry").onclick = () => { LV.last = false; const t = $("#liveSheet .hd b"); if (t) t.textContent = "Live Stream"; liveStart(LV.mode); };
+  if (LV && !LV.last) lastAvail().then(lbl => {
+    const box = $("#lvLast"); if (!lbl || !box || !LV || LV.last) return;
+    box.innerHTML = `<button id="lvLastBtn">${icon("play")}Watch the last shiur <small>(${esc(lbl)})</small></button>`;
+    $("#lvLastBtn").onclick = openLast;
+  });
 }
 async function liveStart(mode){
   if (!LV) return;
@@ -922,11 +955,11 @@ async function liveStart(mode){
   $("#lvMode").innerHTML = mode==="audio" ? `${icon("cam")}Watch video` : `${icon("head")}Listen only`;
   host.className = mode==="audio" ? "listen" : "";
   host.innerHTML = mode==="audio"
-    ? `<div class="lvlisten">${icon("head")}<b>Listening live – audio only</b><small>Uses much less data than the video.</small><button class="pp" id="lvPP" aria-label="Play or pause">${icon("pause")}</button></div>`
+    ? `<div class="lvlisten">${icon("head")}<b>${LV.last ? "Listening to the last shiur" : "Listening live"} – audio only</b><small>Uses much less data than the video.</small><button class="pp" id="lvPP" aria-label="Play or pause">${icon("pause")}</button></div>`
     : "";
   host.appendChild(el);
   if (mode==="audio"){ $("#lvPP").onclick = () => el.paused ? el.play().catch(()=>{}) : el.pause(); }
-  const failed = () => { if (!LV || LV.mode!==mode) return; if (mode==="audio" && !LV.triedVideoSound){ LV.triedVideoSound = true; tryUrl(LIVE_URL.video); } else liveUnavailable(); };
+  const failed = () => { if (!LV || LV.mode!==mode) return; if (mode==="audio" && !LV.triedVideoSound){ LV.triedVideoSound = true; tryUrl(lvUrls().video); } else liveUnavailable(); };
   const tryUrl = async url => {
     if (el.canPlayType("application/vnd.apple.mpegurl")){ el.src = url; el.onerror = failed; }
     else {
@@ -939,7 +972,7 @@ async function liveStart(mode){
     el.play().catch(()=>{});
   };
   LV.triedVideoSound = false;
-  tryUrl(LIVE_URL[mode]);
+  tryUrl(lvUrls()[mode]);
 }
 async function liveButtons(){
   try {
@@ -980,7 +1013,7 @@ function liveSeekBar(){
   };
   const show = () => {
     if (!LV || LV.el !== el) return;
-    const r = lvRange(); bar.hidden = !r || r[1] - r[0] < 20; if (bar.hidden) return;
+    const r = lvRange(); bar.hidden = !r || r[1] - r[0] < 20 || !!LV.last; if (bar.hidden) return;
     const behind = r[1] - el.currentTime - 12, from = el.currentTime - r[0];
     bar.querySelector(".golive").classList.toggle("behind", behind > 15);
     $("#lvBehind").textContent = behind > 15 ? `${lvClock(from)} from the start · ${lvClock(behind)} behind live` : `Watching live · ${lvClock(from)} since the start`;
