@@ -21,14 +21,14 @@
   {
    "key": "mishlei",
    "label": "משלי",
-   "title": "פרק ו' א' – י\"א",
+   "title": "פרק ו' י\"ב – כ\"ג",
    "note": "ממשיך מהשיעור האחרון",
    "pg": {
     "src": "pdf",
     "url": "https://pub-0da52a6f8235473d8cadbe96c07ca5ae.r2.dev/mishlei/{p}.pdf",
-    "from": 90,
-    "to": 93,
-    "lbl": "פרק ו' א' – י\"א"
+    "from": 92,
+    "to": 95,
+    "lbl": "פרק ו' י\"ב – כ\"ג"
    }
   },
   {
