@@ -171,6 +171,15 @@
   "cover": "https://rssfeedcategories.github.io/shiur-site/app/podcasts/covers/chofetz-chaim.jpg"
  },
  {
+  "name": "מסכת סוכה",
+  "title": "מסכת סוכה - שיעור יומי גמרא",
+  "slug": "gemara-sukkah",
+  "url": "https://rssfeedcategories.github.io/shiur-site/app/podcasts/gemara-sukkah.xml",
+  "episodes": 41,
+  "newest": "2026-12-08",
+  "cover": "https://rssfeedcategories.github.io/shiur-site/app/podcasts/covers/gemara-sukkah.jpg"
+ },
+ {
   "name": "שיעור כללי",
   "title": "שיעור כללי",
   "slug": "shiur-klali",
@@ -178,15 +187,6 @@
   "episodes": 41,
   "newest": "2026-12-06",
   "cover": "https://rssfeedcategories.github.io/shiur-site/app/podcasts/covers/shiur-klali.jpg"
- },
- {
-  "name": "מסכת סוכה",
-  "title": "מסכת סוכה - שיעור יומי גמרא",
-  "slug": "gemara-sukkah",
-  "url": "https://rssfeedcategories.github.io/shiur-site/app/podcasts/gemara-sukkah.xml",
-  "episodes": 40,
-  "newest": "2026-12-07",
-  "cover": "https://rssfeedcategories.github.io/shiur-site/app/podcasts/covers/gemara-sukkah.jpg"
  },
  {
   "name": "ספר משלי - מחזור ב'",
