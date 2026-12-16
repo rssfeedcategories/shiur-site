@@ -1,5 +1,5 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "items": [
   {
    "key": "gemara",
@@ -21,14 +21,14 @@
   {
    "key": "mishlei",
    "label": "משלי",
-   "title": "פרק ח' י\"ד – ל\"ו",
+   "title": "פרק ט' א' – ח'",
    "note": "ממשיך מהשיעור האחרון",
    "pg": {
     "src": "pdf",
     "url": "https://pub-0da52a6f8235473d8cadbe96c07ca5ae.r2.dev/mishlei/{p}.pdf",
-    "from": 102,
-    "to": 105,
-    "lbl": "פרק ח' י\"ד – ל\"ו"
+    "from": 103,
+    "to": 106,
+    "lbl": "פרק ט' א' – ח'"
    }
   },
   {
