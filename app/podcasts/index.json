@@ -162,6 +162,15 @@
   "cover": "https://rssfeedcategories.github.io/shiur-site/app/podcasts/covers/hachana-yom-tov.jpg"
  },
  {
+  "name": "מסכת סוכה",
+  "title": "מסכת סוכה - שיעור יומי גמרא",
+  "slug": "gemara-sukkah",
+  "url": "https://rssfeedcategories.github.io/shiur-site/app/podcasts/gemara-sukkah.xml",
+  "episodes": 57,
+  "newest": "2026-12-30",
+  "cover": "https://rssfeedcategories.github.io/shiur-site/app/podcasts/covers/gemara-sukkah.jpg"
+ },
+ {
   "name": "חפץ חיים",
   "title": "חפץ חיים",
   "slug": "chofetz-chaim",
@@ -169,15 +178,6 @@
   "episodes": 57,
   "newest": "2023-05-03",
   "cover": "https://rssfeedcategories.github.io/shiur-site/app/podcasts/covers/chofetz-chaim.jpg"
- },
- {
-  "name": "מסכת סוכה",
-  "title": "מסכת סוכה - שיעור יומי גמרא",
-  "slug": "gemara-sukkah",
-  "url": "https://rssfeedcategories.github.io/shiur-site/app/podcasts/gemara-sukkah.xml",
-  "episodes": 56,
-  "newest": "2026-12-29",
-  "cover": "https://rssfeedcategories.github.io/shiur-site/app/podcasts/covers/gemara-sukkah.jpg"
  },
  {
   "name": "ספר משלי - מחזור ב'",
